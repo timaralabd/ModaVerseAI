@@ -17,24 +17,44 @@ try:
     imlec = baglanti.cursor()
 
     imlec.execute("""
-        SELECT UrunAdi, Marka, Renk, Mevsim, Fiyat
-        FROM Kiyafetler
+        SELECT
+            K.KiyafetID,
+            K.UrunAdi,
+            C.KategoriAdi,
+            K.Marka,
+            K.Renk,
+            K.Mevsim,
+            K.Fiyat
+        FROM Kiyafetler K
+        INNER JOIN Kategoriler C
+            ON K.KategoriID = C.KategoriID
+        ORDER BY K.KiyafetID
     """)
 
     veriler = imlec.fetchall()
 
-    print("\n--- ModaVerseAI Kıyafet Listesi ---")
+    print("\n================================")
+    print("       MODAVERSEAI")
+    print("================================")
+    print(f"Toplam kıyafet sayısı: {len(veriler)}")
+    print("--------------------------------")
 
     for urun in veriler:
-        print(
-            f"Ürün: {urun.UrunAdi} | "
-            f"Marka: {urun.Marka} | "
-            f"Renk: {urun.Renk} | "
-            f"Mevsim: {urun.Mevsim} | "
-            f"Fiyat: {urun.Fiyat}"
-        )
+        print(f"""
+Ürün ID: {urun.KiyafetID}
+Ürün: {urun.UrunAdi}
+Kategori: {urun.KategoriAdi}
+Marka: {urun.Marka}
+Renk: {urun.Renk}
+Mevsim: {urun.Mevsim}
+Fiyat: {urun.Fiyat} TL
+--------------------------------""")
 
-    baglanti.close()
+    print("Veritabanı bağlantısı başarılı!")
 
 except Exception as hata:
-    print("Hata:", hata)
+    print("Bağlantı hatası:", hata)
+
+finally:
+    if "baglanti" in locals():
+        baglanti.close()

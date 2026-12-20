@@ -1,102 +1,128 @@
-# ModaVerseAI
-### Yapay Zekâ Destekli Moda ve Stil Veritabanı Yönetim Sistemi
+# 👗 ModaVerseAI
+### Yapay Zekâ Destekli Moda ve Stil Öneri Sistemi
 
-## Proje Hakkında
+ModaVerseAI, kullanıcıların kişisel stil tercihlerini dikkate alarak kıyafetleri keşfetmesini ve kendilerine uygun kombinler oluşturmasını sağlayan web tabanlı bir moda uygulamasıdır.
 
-ModaVerseAI, kullanıcıların kişisel stil tercihlerine, favori renklerine ve mevsimsel ihtiyaçlarına göre kıyafet önerileri sunmayı ve kombin oluşturmayı amaçlayan Python ve SQL Server tabanlı bir moda uygulamasıdır.
+Projenin amacı, moda deneyimini dijitalleştirerek kullanıcıların kendi tarzlarını daha kolay keşfetmelerine yardımcı olmaktır.
 
-Proje, veritabanı yönetimi ile kişiselleştirilmiş kıyafet önerilerini bir araya getirerek kullanıcıların kendi tarzlarına uygun kombinler oluşturmasını sağlar.
+---
 
-## Projenin Özellikleri
+## ✨ Proje Özellikleri
 
-- Kullanıcıların stil tercihlerinin veritabanında saklanması
-- Mevsime göre kıyafet önerileri sunulması
-- Favori ve kaçınılan renklere göre filtreleme yapılması
-- Kullanıcıya uygun kombinlerin oluşturulması
-- Oluşturulan kombinlerin SQL Server veritabanına kaydedilmesi
-- Kayıtlı kombinlerin listelenmesi ve detaylarının görüntülenmesi
-- Grafiksel kullanıcı arayüzü üzerinden işlemlerin gerçekleştirilmesi
+- **Kullanıcı Kaydı ve Girişi:** Kullanıcıların sisteme kayıt olması ve giriş yapması.
+- **Ürün Koleksiyonu:** Kıyafetlerin, markaların, renklerin ve fiyatların görüntülenmesi.
+- **Kişisel Stil Tercihleri:** Giyim tarzı, vücut tipi, favori renkler ve kaçınılan renklerin belirlenmesi.
+- **Kombin Oluşturma:** Kullanıcının stil tercihleri ve seçtiği mevsime göre kombin oluşturulması.
+- **Kombinleri Görüntüleme:** Oluşturulan kombinlerin listelenmesi ve ürün detaylarının incelenmesi.
+- **Modern Web Arayüzü:** Kullanıcı dostu, responsive ve şık tasarım.
 
-## Kullanılan Teknolojiler
+---
+
+## 🛠️ Kullanılan Teknolojiler
 
 | Teknoloji | Kullanım Amacı |
 |---|---|
-| Python | Uygulama geliştirme |
-| SQL Server | Veritabanı yönetimi |
-| SSMS | Veritabanı işlemleri |
-| PyODBC | Python ve SQL Server bağlantısı |
-| CustomTkinter | Grafiksel kullanıcı arayüzü |
+| Python | Backend geliştirme |
+| FastAPI | Web API ve sunucu |
+| HTML5 | Web sayfası yapısı |
+| CSS3 | Arayüz tasarımı |
+| JavaScript | Dinamik işlemler |
+| Microsoft SQL Server | Veritabanı yönetimi |
+| pyodbc | Python - SQL Server bağlantısı |
+| Uvicorn | Uygulamayı çalıştırma |
 
-## Veritabanı Yapısı
+---
 
-Projede aşağıdaki tablolar bulunmaktadır:
+## 🗄️ Veritabanı
 
-1. Kullanicilar
-2. Kategoriler
-3. Kiyafetler
-4. StilTercihleri
-5. Kombinler
-6. KombinDetaylari
-7. Favoriler
-8. Oneriler
+Proje, Microsoft SQL Server üzerinde oluşturulan **ModaVerseDB** veritabanını kullanmaktadır.
 
-Tablolar arasında Primary Key ve Foreign Key ilişkileri kullanılarak ilişkisel veritabanı yapısı oluşturulmuştur.
+Temel veritabanı tabloları:
 
-## Proje Dosyaları
+- `Kullanicilar`
+- `Kategoriler`
+- `Kiyafetler`
+- `StilTercihleri`
+- `Kombinler`
+- `KombinDetaylari`
+- `Favoriler`
+- `Oneriler`
 
-```text
-ModaVerse/
-│
-├── arayuz.py
-├── veritabani_baglanti.py
-├── kiyafet_onerisi.py
-├── kombin_olusturma.py
-├── kombinleri_listele.py
-│
-├── ER_Diyagrami.md
-├── ModaVerse_Sorgular.sql
-├── ModaYapayZekaDB.sql
-└── README.md
-```
+---
 
-## Kurulum
+## ⚙️ Kurulum ve Çalıştırma
 
-**1.** Projeyi bilgisayarınıza indirin:
+### 1. Projeyi klonlayın
 
 ```bash
 git clone https://github.com/timaralabd/ModaVerseAI.git
 ```
 
-**2.** Proje klasörüne girin:
+### 2. Proje klasörüne girin
 
 ```bash
 cd ModaVerseAI
 ```
 
-**3.** Gerekli Python kütüphanelerini yükleyin:
+### 3. Gerekli Python kütüphanelerini yükleyin
 
 ```bash
-pip install customtkinter pyodbc
+py -m pip install fastapi uvicorn pyodbc pydantic
 ```
 
-**4.** SQL Server üzerinde `ModaVerseDB` veritabanını oluşturun ve gerekli SQL tablolarını hazırlayın.
+### 4. SQL Server bağlantısını yapılandırın
 
-**5.** `veritabani_baglanti.py` dosyasındaki SQL Server bağlantı ayarlarını kendi bilgisayarınıza göre düzenleyin.
+`web_app.py` dosyasındaki bağlantı ayarlarının kendi SQL Server ortamınıza uygun olduğundan emin olun.
 
-## Çalıştırma
+Varsayılan ayarlar:
 
-Grafiksel arayüzü başlatmak için:
+- Server: `.\SQLEXPRESS`
+- Database: `ModaVerseDB`
+- Driver: `ODBC Driver 18 for SQL Server`
+
+SQL Server ve gerekli veritabanı tabloları önceden hazırlanmış olmalıdır.
+
+### 5. Uygulamayı çalıştırın
 
 ```bash
-python arayuz.py
+py web_app.py
 ```
 
-Diğer Python dosyaları öneri, kombin oluşturma ve kayıtlı kombinleri listeleme işlemlerini ayrı ayrı gerçekleştirmek için kullanılabilir.
+### 6. Web uygulamasını açın
 
-## Projenin Amacı
-
-ModaVerseAI'nin temel amacı, veritabanı yönetimi ve Python programlama teknolojilerini bir araya getirerek kişiselleştirilmiş moda önerileri sunan kullanıcı dostu bir sistem geliştirmektir.
+```text
+http://127.0.0.1:8000
+```
 
 ---
 
-**ModaVerseAI – Kendi Tarzını Keşfet!** 
+## 📁 Proje Yapısı
+
+```text
+ModaVerseAI/
+│
+├── web_app.py
+├── README.md
+├── .gitignore
+└── __pycache__/
+```
+
+---
+
+## 🎯 Projenin Amacı
+
+ModaVerseAI, moda ve teknolojiyi bir araya getirerek kişiselleştirilmiş bir stil deneyimi sunmayı hedeflemektedir.
+
+Kullanıcıların stil tercihlerini sisteme kaydetmesi, ürünleri incelemesi ve mevsime uygun kombinler oluşturması sağlanmaktadır.
+
+---
+
+## 👩‍💻 Geliştirici
+
+**Timar Alabd**
+
+GitHub: https://github.com/timaralabd
+
+---
+
+© 2026 ModaVerseAI. All Rights Reserved.
